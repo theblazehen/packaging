@@ -17,6 +17,8 @@ Each package's `.aur-files` manifest is authoritative: blank rows and comments a
 
 The October 2026 comment fixes add Ranger's optional `xclip` dependency, correct Blivet GUI's build metadata and declare its required D-Bus/BlockDev runtime dependencies. OpenChamber is rebuilt with its self-contained npm installation, and manifest export removes stale maintenance-only files from AUR.
 
+The daily updater no longer publishes a recipe it hasn't built: after an LLM fix, or a review that edits the exported files, the job rebuilds and regenerates `.SRCINFO` before opening the PR and pushing to AUR. If that build fails, the job opens an issue instead of publishing. Both workflows sync the pacman databases before building. The December 2026 fixes repair the packages that earlier failed updates had pushed with a stale `.SRCINFO`: slackdump-bin (per-arch checksums), caire (`vulkan-headers`), python-smooth (sdist directory), adb-gui-kit-bin (renamed `adbkit` release assets) and ovrport-bin.
+
 ## Setup
 
 ### GitHub Secrets (required)

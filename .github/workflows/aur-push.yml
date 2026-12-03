@@ -67,6 +67,9 @@ jobs:
           printf 'packages=%s\n' "$packages" >> "$GITHUB_OUTPUT"
           echo "Packages to build and push: $packages"
 
+      - name: Refresh package databases
+        run: sudo pacman -Syu --noconfirm
+
       - name: Build affected packages
         env:
           PACKAGES: ${{ steps.changed.outputs.packages }}

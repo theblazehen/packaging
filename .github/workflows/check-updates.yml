@@ -171,6 +171,10 @@ jobs:
           git fetch origin main
           git reset --hard origin/main
 
+      - name: Refresh package databases
+        # The builder image is rebuilt twice a week; stale sync databases make makepkg -s 404 on deps.
+        run: sudo pacman -Syu --noconfirm
+
       - name: Fetch changelog
         env:
           GH_TOKEN: ${{ github.token }}
@@ -420,8 +424,23 @@ jobs:
             exit 1
           fi
 
-      - name: Create PR
+      - name: Verify build before publishing
+        # Never publish an unbuilt recipe: rebuild after an LLM fix, or after a review that edited the exported files.
+        id: verify
         if: steps.build.outcome == 'success' || steps.diagnose.outcome == 'success'
+        env:
+          PKG_DIR: ${{ matrix.update.package }}
+        run: |
+          if [[ -f /tmp/verified-build.sha256 ]] && (cd "$PKG_DIR" && sha256sum --quiet --check /tmp/verified-build.sha256); then
+            echo "Exported files unchanged since the successful build"
+            exit 0
+          fi
+          mise -C "$PKG_DIR" r build
+          mise -C "$PKG_DIR" r srcinfo
+          mise -C "$PKG_DIR" r export
+
+      - name: Create PR
+        if: steps.verify.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           PKG_DIR: ${{ matrix.update.package }}
@@ -435,7 +454,7 @@ jobs:
           bash .github/scripts/create-pr.sh
 
       - name: Push to AUR
-        if: steps.build.outcome == 'success' || steps.diagnose.outcome == 'success'
+        if: steps.verify.outcome == 'success'
         env:
           AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
           GH_TOKEN: ${{ github.token }}

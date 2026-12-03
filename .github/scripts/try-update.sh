@@ -107,5 +107,15 @@ mise -C "$PKG_DIR" r srcinfo 2>&1
 echo "--- Exporting to package dir ---"
 mise -C "$PKG_DIR" r export 2>&1
 
+# Fingerprint the exported AUR files so the workflow can tell whether a later
+# LLM review edited them and the recipe needs another build before publishing.
+(
+	cd "$PKG_DIR"
+	{
+		echo .aur-files
+		grep -vE '^[[:space:]]*(#|$)' .aur-files
+	} | xargs -d '\n' sha256sum
+) >/tmp/verified-build.sha256
+
 echo "success" >/tmp/update-status.txt
 echo "=== Build succeeded ==="

@@ -19,7 +19,7 @@ curl -sL https://api.github.com/repos/Drenzzz/adb-gui-kit/releases/latest | jq -
 
 ## Notes
 - GUI for ADB and Fastboot
-- Uses the system-tools AppImage and system android-tools and scrcpy packages
+- Uses the system-tools AppImage (`adbkit-<ver>-linux-x86_64-system.AppImage` since 2.2.0; binary `usr/bin/adbkit`, icon `com.drenzzz.adbkit.png`) and system android-tools and scrcpy packages
 - Requires GTK4 and WebKitGTK 6.0; the old GTK3 and bundled bin/linux layout no longer apply
 - Arch version 2.0.0beta4 maps to upstream tag v2.0.0-beta4; nvchecker normalizes the beta suffix
 - Installs to /opt/adb-gui-kit-bin
