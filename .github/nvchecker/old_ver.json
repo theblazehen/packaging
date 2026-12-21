@@ -19,8 +19,8 @@
       "url": "https://github.com/assimelha/bdui/releases/tag/v0.2.0"
     },
     "aur/blender-mcp-git": {
-      "version": "4cae3ff6fd797c89a04a954a27f837d7dbcebc78",
-      "revision": "4cae3ff6fd797c89a04a954a27f837d7dbcebc78"
+      "version": "ed60f22a78d1a30e57178622092dcb6bda0fa9e6",
+      "revision": "ed60f22a78d1a30e57178622092dcb6bda0fa9e6"
     },
     "aur/blivet-gui": {
       "version": "2.6.0",
