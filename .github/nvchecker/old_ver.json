@@ -69,9 +69,10 @@
       "url": "https://www.npmjs.com/package/@openchamber/web/v/2.12.1"
     },
     "aur/ovrport-bin": {
-      "version": "1.2.3",
-      "gitref": "refs/tags/1.2.3",
-      "url": "https://github.com/ovrport/app/releases/tag/1.2.3"
+      "version": "1.2.4",
+      "gitref": "refs/tags/1.2.4",
+      "url": "https://github.com/ovrport/app/releases/tag/1.2.4",
+      "creation_time": "2027-01-01T11:11:25Z"
     },
     "aur/promptfoo": {
       "version": "0.128.0",
